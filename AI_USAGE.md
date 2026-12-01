@@ -11,7 +11,7 @@
   - **Voiceover:** an offline Kokoro voice, with every line checked back through speech-to-text. Five lines were flagged, and one was rewritten because "a temp's" was heard as "attempts".
   - **Music:** an original score on CC0 samples.
   - **Review:** a contact-sheet review found layout collisions and one off-screen notice, which were fixed before the final render.
-  - **Source and credits:** kept outside the repos.
+  - **Source:** kept outside the repos. **Credits:** see the Credits section of `README.md`.
 - **A research subagent** in Claude Code, which searched public sources (dashboard design systems, warehouse and ops software, shadcn/cmdk documentation and ARIA patterns) for UI patterns. Only patterns were taken, no code or assets.
 
 No other AI tools were used.

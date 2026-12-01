@@ -149,3 +149,19 @@ src/
 public/film/       sign-in background loop (made in code; see DESIGN.md)
 tests/             Playwright specs and helpers
 ```
+
+## Credits
+
+Third-party work used in the two repositories, each under its own licence:
+
+- **UI components:** `src/components/ui/` is adapted from [shadcn/ui](https://ui.shadcn.com) (MIT), built on [Radix UI](https://www.radix-ui.com) primitives (MIT).
+- **Libraries:**
+  - UI: React, Vite, Tailwind CSS, TanStack Query, React Router, cmdk, sonner, lucide-react and Playwright. The full list is in `package.json`.
+  - API: Django, Django REST Framework, django-cors-headers, dj-database-url, WhiteNoise, gunicorn and psycopg. The full list is in the API's `requirements.txt`.
+- **Fonts:** Barlow Condensed, IBM Plex Sans and IBM Plex Mono, served by Google Fonts under the SIL Open Font License.
+- **Media:**
+  - The sign-in loop and the promo film were rendered with the Lemo-Opuscar code-to-video library.
+  - The voiceover uses the Kokoro text-to-speech model (Apache-2.0).
+  - The score is built on CC0 (public-domain) samples.
+
+How the application code, tests and documentation were produced is described in [`AI_USAGE.md`](AI_USAGE.md).
