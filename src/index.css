@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* "Concrete & Signal": concrete neutrals and graphite chrome; signal yellow only for
+   selection, focus and the A1 transfer point; green/red reserved for slot status. */
+@layer base {
+  :root {
+    --background: 48 17% 95%; --foreground: 220 5% 12%;
+    --card: 0 0% 100%; --card-foreground: 220 5% 12%;
+    --primary: 220 5% 12%; --primary-foreground: 48 17% 96%;
+    --secondary: 45 15% 90%; --secondary-foreground: 220 5% 12%;
+    --muted: 45 15% 91%; --muted-foreground: 223 4% 36%;
+    --accent: 45 15% 90%; --accent-foreground: 220 5% 12%;
+    --destructive: 3 65% 46%; --destructive-foreground: 0 0% 100%;
+    --border: 44 11% 83%; --input: 44 11% 76%; --ring: 45 96% 42%;
+    --signal: 45 96% 48%; --signal-foreground: 220 5% 12%;
+    --free: 145 65% 34%; --free-soft: 139 41% 92%; --free-fg: 146 68% 24%;
+    --occ: 3 65% 48%; --occ-soft: 7 76% 93%; --occ-fg: 3 68% 35%;
+    --warn: 28 79% 48%; --warn-soft: 29 84% 92%; --warn-fg: 28 82% 30%;
+    --info: 212 64% 40%; --info-soft: 212 70% 93%; --info-fg: 212 70% 31%;
+    --sidebar: 220 6% 10%; --sidebar-foreground: 45 14% 91%; --sidebar-muted: 220 3% 64%;
+    --sidebar-border: 220 5% 18%; --sidebar-hover: 220 5% 15%;
+    --radius: 0.5rem;
+    color-scheme: light;
+  }
+  .dark {
+    --background: 210 5% 7%; --foreground: 45 14% 91%;
+    --card: 210 7% 10.5%; --card-foreground: 45 14% 91%;
+    --primary: 45 14% 91%; --primary-foreground: 210 5% 9%;
+    --secondary: 210 8% 15%; --secondary-foreground: 45 14% 91%;
+    --muted: 210 8% 14%; --muted-foreground: 220 3% 64%;
+    --accent: 210 8% 16%; --accent-foreground: 45 14% 91%;
+    --destructive: 4 75% 52%; --destructive-foreground: 0 0% 100%;
+    --border: 210 7% 19%; --input: 210 7% 26%; --ring: 44 100% 55%;
+    --signal: 44 100% 55%; --signal-foreground: 210 5% 9%;
+    --free: 145 51% 47%; --free-soft: 145 43% 11%; --free-fg: 145 60% 66%;
+    --occ: 4 85% 60%; --occ-soft: 4 47% 13%; --occ-fg: 4 100% 77%;
+    --warn: 26 86% 58%; --warn-soft: 26 53% 13%; --warn-fg: 28 89% 70%;
+    --info: 212 70% 62%; --info-soft: 212 45% 14%; --info-fg: 212 80% 76%;
+    --sidebar: 210 7% 5%; --sidebar-foreground: 45 14% 91%; --sidebar-muted: 220 2% 60%;
+    --sidebar-border: 210 7% 12%; --sidebar-hover: 210 7% 10%;
+    color-scheme: dark;
+  }
+  * { @apply border-border; }
+  html, body { @apply bg-background text-foreground; }
+  body { @apply font-sans antialiased; }
+  h1, h2 { text-wrap: balance; }
+  ::selection { background: hsl(var(--signal) / .45); }
+}
+
+@layer utilities {
+  .tabular { font-variant-numeric: tabular-nums; }
+  .hazard { background: repeating-linear-gradient(135deg, hsl(var(--signal)) 0 7px, hsl(var(--foreground)) 7px 14px); }
+  .hatch { background-image: repeating-linear-gradient(135deg, hsl(var(--occ) / .12) 0 2px, transparent 2px 7px); }
+  .floor { background-image: radial-gradient(hsl(var(--foreground) / .11) 1px, transparent 1.3px); background-size: 18px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
