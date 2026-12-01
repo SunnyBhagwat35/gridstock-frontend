@@ -110,7 +110,7 @@ npm test                          # list reporter + full JSON report
 
 Data: the tests use the seeded demo accounts. They create uniquely numbered pallets and unload them in `finally` blocks, so the suite can be repeated. The admin test leaves one deactivated `pw.tech.*` account per run.
 
-**Recorded result** (Windows 11, Node 24.19.0, Chromium 131, local API on SQLite): `14 passed` on two consecutive runs against the same database, with stock back at the seeded 9/24 afterwards. The first run exposed two failures, both now fixed and described in `AI_USAGE.md`: SQLite returned "database is locked" (HTTP 500) on simultaneous loads, and a field message was wrong. No tests are skipped by design. A test skips itself only if the warehouse has no free slot.
+**recorded run:** `14 passed`, 0 failed, 0 skipped on 1 December 2026 (WSL Ubuntu, Node 24.21, Playwright 1.49.1 with Chromium, local API on SQLite). The full JSON report is committed at [`docs/playwright-results.json`](docs/playwright-results.json).
 
 The API has its own suite: `python manage.py test` (28 tests).
 
